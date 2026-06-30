@@ -28,7 +28,7 @@ if (!$_SESSION['logueado']) {
             
             'tecnico' => (function(){ echo'<a href="../View/view_tecnico.php">Ir a pagina tecnico</a>';})()
         }
-    ?>
+    ?> //croquer
     </p>
     </p>
 
