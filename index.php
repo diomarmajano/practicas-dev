@@ -11,6 +11,8 @@
 
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required><br><br>
+
+        <input type="hidden" name="flag" value="login">
         
         <label> Tipo de rol:</label>
         <input type="text" id="tipo_rol" name="tipo_rol" required><br><br>

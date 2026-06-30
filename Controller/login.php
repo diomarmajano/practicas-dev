@@ -45,7 +45,7 @@ class Login {
                 $_SESSION['usuario'] = $usuario;
                 $_SESSION['tipo_rol'] = $tipo_rol;
 
-                header("Location: ../view/welcome.php");
+                header("Location: ../View/welcome.php");
                 exit();
               } 
               elseif ($usuario === $usuario_usercorrecto && $contrasena == $contrasena_usercorrecta) {
@@ -57,7 +57,7 @@ class Login {
                 $_SESSION['usuario'] = $usuario;
                 $_SESSION['tipo_rol'] = $tipo_rol;
 
-                header("Location: ../view/welcome.php");
+                header("Location: ../View/welcome.php");
                 exit();
               }
               elseif ($usuario === $usuario_tecnicocorrecto && $contrasena == $contrasena_tecnicocorrecta) {
@@ -69,7 +69,7 @@ class Login {
                 $_SESSION['usuario'] = $usuario;
                 $_SESSION['tipo_rol'] = $tipo_rol;
                 
-                header("Location: ../view/welcome.php");
+                header("Location: ../View/welcome.php");
                 exit();
               }
         } else {
@@ -79,6 +79,13 @@ class Login {
             }
             echo "<br><a href='index.php'>Volver al formulario</a>";
         }
+    }
+
+    public function logout(){
+        session_abort();
+        header("Location: ../index.php");
+        exit();
+        
     }
 }
 ?>

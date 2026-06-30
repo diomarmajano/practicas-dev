@@ -7,8 +7,6 @@ if (!$_SESSION['logueado']) {
 }
 
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,12 +16,26 @@ if (!$_SESSION['logueado']) {
 </head>
 <body>
     <h1>Bienvenido a tu app; <?php echo $_SESSION['usuario']; ?></h1>
-    <a href="../View/view_user.php">Ir a pagina usuario</a> </p>
-    <a href="../View/view_admin.php">Ir a pagina admin </a> </p>
-    <a href="../View/view_tecnico.php">Ir a pagina tecnico</a>
+
+    <?php 
+        $usuario= $_SESSION['usuario'];
+        $n = "<a href=\"../View/view_user.php\">Ir a pagina usuario</a> </p>";
+
+        $menu= match($usuario) {
+            'user', => (function(){ echo "<a href=\"../View/view_user.php\">Ir a pagina usuario</a> </p>" ;})(),
+
+            'admin' => (function() use ($n){ echo'<a href="../View/view_admin.php">Ir a pagina admin </a> </br>';})(),
+            
+            'tecnico' => (function(){ echo'<a href="../View/view_tecnico.php">Ir a pagina tecnico</a>';})()
+        }
+    ?>
     </p>
     </p>
-    <a href="../index.php">Volver al inicio de sesion</a>
+
+    <form action="../routes.php" method="POST">
+            <input type="hidden" name="flag" value="logout">
+          <input type="submit" value="Cerrar">
+    </form>
+
 </body>
 </html>
-
